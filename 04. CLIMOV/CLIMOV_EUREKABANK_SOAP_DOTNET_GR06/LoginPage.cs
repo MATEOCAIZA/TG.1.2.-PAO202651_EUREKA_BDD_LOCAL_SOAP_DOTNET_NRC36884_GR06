@@ -14,7 +14,7 @@ public class LoginPage : ContentPage
         var campoServidor = Hud.Campo(out servidor, Servicio.HostPorDefecto, Keyboard.Url);
         var campoUsuario = Hud.Campo(out usuario, "MONSTER");
         var campoClave = Hud.Campo(out clave, "", clave: true);
-        servidor.Text = Preferences.Default.Get("host", Servicio.HostPorDefecto);
+        servidor.Text = Preferences.Default.Get("host_ip", Servicio.HostPorDefecto);
 
         var panel = Hud.Caja(new VerticalStackLayout
         {
@@ -33,7 +33,7 @@ public class LoginPage : ContentPage
         }, 20);
         panel.Margin = new Thickness(16, -36, 16, 16);
 
-        Content = new ScrollView
+        Content = new Microsoft.Maui.Controls.ScrollView
         {
             Content = new VerticalStackLayout
             {
@@ -47,7 +47,7 @@ public class LoginPage : ContentPage
         string u = usuario.Text?.Trim() ?? "", c = clave.Text ?? "";
         if (u == "" || c == "") { Hud.Error(estado, "Ingrese usuario y clave"); return; }
         Servicio.Host = servidor.Text?.Trim() ?? "";
-        Preferences.Default.Set("host", Servicio.Host);
+        Preferences.Default.Set("host_ip", Servicio.Host);
 
         Hud.Esperando(estado);
         try

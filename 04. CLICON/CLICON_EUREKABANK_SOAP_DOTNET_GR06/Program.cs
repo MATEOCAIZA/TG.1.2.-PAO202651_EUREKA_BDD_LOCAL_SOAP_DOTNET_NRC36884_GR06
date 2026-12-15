@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using EurekaServiceRef;
 
@@ -7,6 +7,8 @@ namespace CLICON_EUREKABANK_SOAP_DOTNET_GR01
     internal class Program
     {
         private static EmpleadoInfo _empleado;
+        private static EurekaBank.Mashup.ConsolaMashup _mashup;
+        private static EurekaBank.Mashup.ConsolaMashup Mashup => _mashup ?? (_mashup = new EurekaBank.Mashup.ConsolaMashup(new EurekaBank.Mashup.ServicioMashupSoap(System.Configuration.ConfigurationManager.AppSettings["MashupSoapUrl"] ?? "http://localhost:8086/Service1.svc", _empleado.EmpleadoID), _empleado.Username));
 
         static void Main(string[] args)
         {
@@ -79,13 +81,16 @@ namespace CLICON_EUREKABANK_SOAP_DOTNET_GR01
             Opcion("1", "Consultar cuentas de la sucursal");
             Opcion("2", "Ver movimientos de una cuenta");
             Opcion("3", "Registrar transacción");
+            Mashup.ImprimirOpciones(5);
             Opcion("4", "Cerrar sesión");   // MashUp oculto
             Prompt("Opción");
-            switch (Console.ReadLine()?.Trim())
+            var opcionMashup = Console.ReadLine()?.Trim();
+            switch (opcionMashup)
             {
                 case "1": ConsultarCuentas(); break;
                 case "2": VerMovimientos();   break;
                 case "3": RegistrarMovimiento(); break;
+                case "5": case "6": case "7": case "8": Mashup.Ejecutar(int.Parse(opcionMashup) - 5); break;
                 case "4": case null: return true;
                 default:
                     Console.ForegroundColor = ConsoleColor.Yellow;
@@ -151,7 +156,7 @@ namespace CLICON_EUREKABANK_SOAP_DOTNET_GR01
                         ConsoleColor color = m.Tipo == "Deposito" ? ConsoleColor.Green :
                                              m.Tipo == "Retiro"   ? ConsoleColor.Red   : ConsoleColor.DarkYellow;
                         Console.ForegroundColor = color;
-                        Console.WriteLine($"  {m.NumeroOperacion,-15} {m.Fecha,-18:dd/MM/yyyy HH:mm} {m.Tipo,-14} {m.Monto,12:C} {m.SaldoAnterior,12:C} {m.SaldoPosterior,12:C} {m.EmpleadoNombre}");
+                        Console.WriteLine($"  {m.NumeroOperacion,-15} {m.Fecha,-18:dd/MM/yyyy HH:mm} {m.Tipo,-14} {m.Monto,12:C} {m.SaldoAnterior,12:C} {m.SaldoPosterior,12:C} {m.EmpleadoNombre}  {m.CuentaDestinoNum}");
                         Console.ResetColor();
                     }
                     Console.WriteLine();

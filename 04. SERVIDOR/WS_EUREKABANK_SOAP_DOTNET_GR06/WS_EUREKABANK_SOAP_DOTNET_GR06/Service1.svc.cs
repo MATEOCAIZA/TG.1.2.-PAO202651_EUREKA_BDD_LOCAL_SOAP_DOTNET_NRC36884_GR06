@@ -12,7 +12,7 @@ namespace WS_EUREKABANK_SOAP_DOTNET_GR06
 {
     [ServiceBehavior(InstanceContextMode = InstanceContextMode.PerCall,
                      ConcurrencyMode = ConcurrencyMode.Multiple)]
-    public class Service1 : IService1
+    public partial class Service1 : IService1
     {
         private string ConnStr =>
             ConfigurationManager.ConnectionStrings["EurekaBank"].ConnectionString;
@@ -35,7 +35,7 @@ namespace WS_EUREKABANK_SOAP_DOTNET_GR06
         // ── Login ────────────────────────────────────────────────
         public EmpleadoInfo Login(string username, string password)
         {
-            Log($"LOGIN_ATTEMPT | user='{username}' | passLen={password?.Length ?? 0} | connStr='{ConnStr}'");
+            Log($"LOGIN_ATTEMPT | user='{username}' | passLen={password?.Length ?? 0}");
             try
             {
                 using (var cn = new SqlConnection(ConnStr))

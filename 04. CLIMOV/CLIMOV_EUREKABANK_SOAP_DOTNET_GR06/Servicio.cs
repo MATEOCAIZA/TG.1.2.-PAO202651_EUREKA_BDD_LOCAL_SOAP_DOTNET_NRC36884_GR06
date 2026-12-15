@@ -11,7 +11,7 @@ static class Servicio
 {
     public const string Nodo = "SOAP · .NET";
     /// <summary>Misma IP de Radmin VPN que usa la web. En el emulador: 10.0.2.2:8086.</summary>
-    public const string HostPorDefecto = "26.243.233.245:8086";
+    public const string HostPorDefecto = "172.20.10.2:8086";
     public static string Host = HostPorDefecto;
 
     static Service1Client Cliente() => new(
