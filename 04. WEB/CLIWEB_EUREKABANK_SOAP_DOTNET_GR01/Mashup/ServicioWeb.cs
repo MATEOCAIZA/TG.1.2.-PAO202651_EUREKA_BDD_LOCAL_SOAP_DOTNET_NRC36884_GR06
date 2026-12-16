@@ -1,4 +1,4 @@
-using System.Configuration;
+// La dirección es la del endpoint WCF de Web.config, la misma que usa el resto de la web
 
 namespace EurekaBank.Mashup
 {
@@ -7,7 +7,7 @@ namespace EurekaBank.Mashup
     {
         public static IServicioMashup Crear(int empleadoId)
         {
-            return new ServicioMashupSoap(ConfigurationManager.AppSettings["MashupSoapUrl"] ?? "http://localhost:8086/Service1.svc", empleadoId);
+            return new ServicioMashupSoap(new EurekaServiceRef.Service1Client().Endpoint.Address.Uri.AbsoluteUri, empleadoId);
         }
     }
 }

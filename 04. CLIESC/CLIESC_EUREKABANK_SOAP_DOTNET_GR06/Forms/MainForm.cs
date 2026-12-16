@@ -78,7 +78,7 @@ namespace CLIESC_EUREKABANK_SOAP_DOTNET_GR01.Forms
 
         private void btnMashUp_Click(object sender, EventArgs e)
         {
-            new EurekaBank.Mashup.VentanaMashup(new EurekaBank.Mashup.ServicioMashupSoap(System.Configuration.ConfigurationManager.AppSettings["MashupSoapUrl"] ?? "http://localhost:8086/Service1.svc", _empleado.EmpleadoID), _empleado.Username).ShowDialog();
+            new EurekaBank.Mashup.VentanaMashup(new EurekaBank.Mashup.ServicioMashupSoap(new EurekaServiceRef.Service1Client().Endpoint.Address.Uri.AbsoluteUri, _empleado.EmpleadoID), _empleado.Username).ShowDialog();
         }
 
         private void dgvCuentas_SelectionChanged(object sender, EventArgs e)

@@ -8,7 +8,7 @@ namespace CLICON_EUREKABANK_SOAP_DOTNET_GR01
     {
         private static EmpleadoInfo _empleado;
         private static EurekaBank.Mashup.ConsolaMashup _mashup;
-        private static EurekaBank.Mashup.ConsolaMashup Mashup => _mashup ?? (_mashup = new EurekaBank.Mashup.ConsolaMashup(new EurekaBank.Mashup.ServicioMashupSoap(System.Configuration.ConfigurationManager.AppSettings["MashupSoapUrl"] ?? "http://localhost:8086/Service1.svc", _empleado.EmpleadoID), _empleado.Username));
+        private static EurekaBank.Mashup.ConsolaMashup Mashup => _mashup ?? (_mashup = new EurekaBank.Mashup.ConsolaMashup(new EurekaBank.Mashup.ServicioMashupSoap(new EurekaServiceRef.Service1Client().Endpoint.Address.Uri.AbsoluteUri, _empleado.EmpleadoID), _empleado.Username));
 
         static void Main(string[] args)
         {
